@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#060610;color:#e2e2ee;line-height:1.6;overflow-x:hidden}
+
+/* HERO */
+.hero{position:relative;padding:5rem 2rem 4rem;text-align:center;overflow:hidden;background:#060610}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.hero-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(56,189,248,0.12) 0%,rgba(99,102,241,0.08) 40%,transparent 70%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);color:#38bdf8;border-radius:20px;font-size:11px;font-weight:600;padding:5px 14px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:0.7rem;background:linear-gradient(135deg,#ffffff 30%,#94a3e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-role{font-size:1.1rem;color:#64748b;margin-bottom:2rem;font-weight:500}
+.hero-role span{color:#94a3e8}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:3rem}
+.tag{background:rgba(148,163,232,0.08);border:1px solid rgba(148,163,232,0.2);color:#94a3e8;border-radius:6px;font-size:12px;font-weight:500;padding:4px 12px}
+
+/* STATS TICKER */
+.ticker{background:#0c0c1e;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);padding:1.2rem 0;overflow:hidden}
+.ticker-inner{display:flex;gap:0;animation:ticker 20s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+.tick-item{display:flex;align-items:center;gap:8px;padding:0 2.5rem;border-right:1px solid rgba(255,255,255,0.06);white-space:nowrap;flex-shrink:0}
+.tick-num{font-size:1.4rem;font-weight:700;color:#38bdf8}
+.tick-label{font-size:12px;color:#475569;text-transform:uppercase;letter-spacing:0.08em}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:3rem 2rem;max-width:1100px;margin:0 auto}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.section-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.icon-vc{background:rgba(56,189,248,0.12)}
+.icon-defi{background:rgba(99,102,241,0.12)}
+.icon-inst{background:rgba(34,197,94,0.12)}
+.icon-analysis{background:rgba(251,146,60,0.12)}
+.section-title{font-size:1.25rem;font-weight:700;color:#fff}
+.section-sub{font-size:12px;color:#475569;margin-top:2px}
+.divider{height:1px;background:rgba(255,255,255,0.05);margin:0}
+
+/* CARDS */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.card{background:#0c0c1e;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1.3rem;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s}
+.card:hover{border-color:rgba(148,163,232,0.25);transform:translateY(-2px)}
+.card-accent{position:absolute;top:0;left:0;right:0;height:2px}
+.acc-blue{background:linear-gradient(90deg,#38bdf8,#0ea5e9)}
+.acc-violet{background:linear-gradient(90deg,#8b5cf6,#6366f1)}
+.acc-green{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.acc-orange{background:linear-gradient(90deg,#fb923c,#f97316)}
+.card-pub{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;color:#475569}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;display:inline-block}
+.dot-dl{background:#38bdf8}
+.dot-tb{background:#8b5cf6}
+.dot-ct{background:#f97316}
+.dot-bi{background:#22c55e}
+.card h3{font-size:14px;font-weight:600;color:#e2e2ee;line-height:1.4;margin-bottom:8px}
+.card p{font-size:12px;color:#475569;line-height:1.6}
+.card-footer{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:0.06em}
+.chip-blue{background:rgba(56,189,248,0.1);color:#38bdf8}
+.chip-violet{background:rgba(139,92,246,0.1);color:#a78bfa}
+.chip-green{background:rgba(34,197,94,0.1);color:#4ade80}
+.chip-orange{background:rgba(251,146,60,0.1);color:#fb923c}
+.card-link{font-size:11px;color:#334155;display:flex;align-items:center;gap:3px;text-decoration:none}
+.card-link:hover{color:#38bdf8}
+
+/* HIGHLIGHT CARD */
+.highlight{background:linear-gradient(135deg,#0f0f2a 0%,#0c1a2e 100%);border:1px solid rgba(56,189,248,0.15);border-radius:14px;padding:1.8rem;position:relative;overflow:hidden}
+.highlight::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(56,189,248,0.08),transparent 70%);pointer-events:none}
+.highlight-label{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#38bdf8;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.highlight h3{font-size:1.05rem;font-weight:700;color:#fff;line-height:1.4;margin-bottom:10px}
+.highlight p{font-size:13px;color:#64748b;line-height:1.6}
+.amount-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:#4ade80;border-radius:6px;font-size:12px;font-weight:700;padding:3px 10px;margin:8px 0;letter-spacing:0.04em}
+
+/* WHY SECTION */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:1.5rem}
+.why-card{background:#0c0c1e;border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:1.25rem}
+.why-icon{font-size:22px;margin-bottom:10px}
+.why-card h4{font-size:13px;font-weight:600;color:#e2e2ee;margin-bottom:5px}
+.why-card p{font-size:12px;color:#475569;line-height:1.55}
+
+/* EXPERTISE BAR */
+.exp-wrap{display:flex;flex-direction:column;gap:14px;margin-top:1.5rem}
+.exp-row{display:flex;flex-direction:column;gap:5px}
+.exp-meta{display:flex;justify-content:space-between;align-items:center}
+.exp-label{font-size:13px;font-weight:500;color:#c4c4dc}
+.exp-pct{font-size:12px;font-weight:600;color:#38bdf8}
+.exp-bar{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.exp-fill{height:100%;border-radius:3px;position:relative;animation:fill 1.2s ease-out forwards}
+@keyframes fill{from{width:0}}
+.fill-blue{background:linear-gradient(90deg,#38bdf8,#0ea5e9)}
+.fill-violet{background:linear-gradient(90deg,#8b5cf6,#6366f1)}
+.fill-green{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.fill-orange{background:linear-gradient(90deg,#fb923c,#f97316)}
+
+/* PUBS */
+.pub-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.5rem}
+.pub-badge{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;padding:7px 16px;border-radius:7px;font-size:13px;font-weight:600}
+.pub-badge.hi{border-color:rgba(56,189,248,0.3);color:#38bdf8;background:rgba(56,189,248,0.06)}
+
+/* FOOTER */
+.footer{background:#040408;border-top:1px solid rgba(255,255,255,0.05);padding:3rem 2rem;text-align:center}
+.footer-name{font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:4px}
+.footer-role{font-size:13px;color:#475569;margin-bottom:1.8rem}
+.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:none;cursor:pointer;margin-bottom:1.8rem}
+.contacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:1.5rem}
+.contact-btn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);color:#94a3b8;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:border-color 0.2s,color 0.2s}
+.contact-btn:hover{border-color:rgba(56,189,248,0.4);color:#38bdf8}
+.contact-btn.linkedin{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.contact-btn.linkedin:hover{background:#0958aa}
+.pub-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.pub-links a{font-size:12px;color:#334155;text-decoration:none;display:flex;align-items:center;gap:4px}
+.pub-links a:hover{color:#38bdf8}
+
+a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <h1>Osato Avan-Nomayo</h1>
+  <p class="hero-role">DeFi Correspondent &amp; Crypto Journalist &nbsp;·&nbsp; <span>10 Years in Web3</span></p>
+  <div class="tags">
+    <span class="tag">📰 7 yrs Journalism</span>
+    <span class="tag">📣 3 yrs Marketing</span>
+    <span class="tag">💰 VC &amp; Fundraising Coverage</span>
+    <span class="tag">🏦 Institutional Investment</span>
+    <span class="tag">📊 On-chain Data Analysis</span>
+    <span class="tag">⚖️ Regulatory Intelligence</span>
+    <span class="tag">🔗 DeFi &amp; Layer 1/2</span>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <!-- set 1 -->
+    <div class="tick-item"><span class="tick-num">3,000+</span><span class="tick-label">Published Articles</span></div>
+    <div class="tick-item"><span class="tick-num">10</span><span class="tick-label">Years in Web3</span></div>
+    <div class="tick-item"><span class="tick-num">$276M+</span><span class="tick-label">Starknet Liquidity Covered</span></div>
+    <div class="tick-item"><span class="tick-num">6</span><span class="tick-label">Tier-1 Publications</span></div>
+    <div class="tick-item"><span class="tick-num">$934M</span><span class="tick-label">Bitcoin ETF Outflow Story</span></div>
+    <div class="tick-item"><span class="tick-num">$150M</span><span class="tick-label">SoftBank/Zepeto Round</span></div>
+    <div class="tick-item"><span class="tick-num">$100M</span><span class="tick-label">Enjin Metaverse Fund</span></div>
+    <div class="tick-item"><span class="tick-num">$212M</span><span class="tick-label">Nasdaq Biotech DeFi Bet</span></div>
+    <!-- set 2 duplicate for seamless loop -->
+    <div class="tick-item"><span class="tick-num">3,000+</span><span class="tick-label">Published Articles</span></div>
+    <div class="tick-item"><span class="tick-num">10</span><span class="tick-label">Years in Web3</span></div>
+    <div class="tick-item"><span class="tick-num">$276M+</span><span class="tick-label">Starknet Liquidity Covered</span></div>
+    <div class="tick-item"><span class="tick-num">6</span><span class="tick-label">Tier-1 Publications</span></div>
+    <div class="tick-item"><span class="tick-num">$934M</span><span class="tick-label">Bitcoin ETF Outflow Story</span></div>
+    <div class="tick-item"><span class="tick-num">$150M</span><span class="tick-label">SoftBank/Zepeto Round</span></div>
+    <div class="tick-item"><span class="tick-num">$100M</span><span class="tick-label">Enjin Metaverse Fund</span></div>
+    <div class="tick-item"><span class="tick-num">$212M</span><span class="tick-label">Nasdaq Biotech DeFi Bet</span></div>
+  </div>
+</div>
+
+<div style="background:#060610;padding:2.5rem 2rem 1rem;text-align:center">
+  <p style="font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#38bdf8;margin-bottom:1rem">Published Across</p>
+  <div class="pub-row" style="justify-content:center">
+    <span class="pub-badge hi">DL News</span>
+    <span class="pub-badge hi">The Block</span>
+    <span class="pub-badge">CoinTelegraph</span>
+    <span class="pub-badge">BeInCrypto</span>
+    <span class="pub-badge">Bitcoinist</span>
+    <span class="pub-badge">Crypto.news</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PILLAR 1: VC & STARTUP FUNDRAISING -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-icon icon-vc">💰</div>
+    <div>
+      <div class="section-title">VC & Startup Fundraising Coverage</div>
+      <div class="section-sub">Tracking capital formation — from seed rounds to megadeals across DeFi, NFTs, metaverse, and infrastructure</div>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-accent acc-blue"></div>
+      <div class="card-pub"><span class="dot dot-tb"></span>The Block · Nov 2021</div>
+      <h3>SoftBank invests $150M in South Korean metaverse platform Zepeto — Series B at $1bn+ valuation</h3>
+      <p>Covered one of 2021's landmark cross-border investments: SoftBank's $150M bet on Zepeto, with additional $41M from HYBE (BTS management). Demonstrated ability to accurately decode round structures, valuations, and lead-investor dynamics in fast-moving deals.</p>
+      <div class="card-footer">
+        <span class="chip chip-blue">Series B · $150M</span>
+        <a href="https://www.theblock.co/linked/125763/softbank-invests-150-million-in-south-korean-metaverse-platform-zepeto" target="_blank" class="card-link">↗ Read</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent acc-blue"></div>
+      <div class="card-pub"><span class="dot dot-tb"></span>The Block · Nov 2021</div>
+      <h3>Enjin floats $100M Efinity Metaverse Fund to boost NFT marketplace — backed by prior $18.9M from Crypto.com</h3>
+      <p>Reported on Enjin's deployment of a $100M ecosystem fund for early-stage gaming and NFT developers, tracking the full capital stack from the original Crypto.com-led seed round through to fund strategy — a template for how CryptoRank reports investment theses.</p>
+      <div class="card-footer">
+        <span class="chip chip-blue">Ecosystem Fund · $100M</span>
+        <a href="https://www.theblock.co/amp/post/123271/enjin-floats-100m-efinity-metaverse-fund-to-boost-nft-marketplace" target="_blank" class="card-link">↗ Read</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent acc-blue"></div>
+      <div class="card-pub"><span class="dot dot-tb"></span>The Block · Mar 2023</div>
+      <h3>Formfunction shuts down — the cautionary story of an NFT platform that raised $4.7M in seed funding</h3>
+      <p>Post-mortem on a Solana NFT marketplace's closure a year after its seed round. Showcases Osato's ability to track the full funding lifecycle — not just entries but exits, write-downs, and post-funding forensics that CryptoRank users rely on.</p>
+      <div class="card-footer">
+        <span class="chip chip-violet">Seed · $4.7M</span>
+        <a href="https://www.theblock.co/post/220792/solana-based-nft-website-formfunction-to-shut-down-on-march-29" target="_blank" class="card-link">↗ Read</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PILLAR 2: INSTITUTIONAL & ETF INVESTMENT -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-icon icon-inst">🏦</div>
+    <div>
+      <div class="section-title">Institutional Investment & ETF Intelligence</div>
+      <div class="section-sub">Where TradFi capital meets crypto — Bitcoin ETF flows, Grayscale filings, BlackRock plays, and policy-driven fund strategies</div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="highlight">
+      <div class="highlight-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Flagship Article · DL News
+      </div>
+      <h3>Bitcoin ETFs record $934M in single-day outflows — the largest ever as BTC slumps to 2025 lows</h3>
+      <div class="amount-pill">📉 $934M Outflow</div>
+      <p>The definitive market account of Bitcoin's ETF inflection point in 2025. Osato tracked the basis trade unwind, connected it to macro Bitcoin price action, and provided institutional-grade context — exactly the kind of data-driven narrative CryptoRank's fundraising digest demands.</p>
+    </div>
+    <div class="highlight" style="background:linear-gradient(135deg,#0f0f2a 0%,#140c2e 100%);border-color:rgba(139,92,246,0.15)">
+      <div class="highlight-label" style="color:#a78bfa">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Regulatory Intelligence · DL News
+      </div>
+      <h3>Grayscale XRP &amp; Dogecoin ETF applications acknowledged by SEC — altcoin ETF era begins</h3>
+      <div class="amount-pill" style="background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.2);color:#a78bfa">📑 SEC Filing Analysis</div>
+      <p>Osato broke down the regulatory mechanics of the SEC's acknowledgment process, interpreted the probability of approval, and connected the dots between the filings and institutional investor appetite — the kind of analysis CryptoRank's VC digest users bookmark.</p>
+    </div>
+  </div>
+  <div class="grid-3" style="margin-top:16px">
+    <div class="card">
+      <div class="card-accent acc-violet"></div>
+      <div class="card-pub"><span class="dot dot-dl"></span>DL News · 2025</div>
+      <h3>Trump Media and Crypto.com partner to launch ETFs — swift industry backlash follows</h3>
+      <p>Balanced, well-sourced breakdown of a politically charged financial product launch. Osato assessed the deal's regulatory standing, commercial rationale, and market controversy — exactly the analyst judgment CryptoRank needs in a Fundraising Analyst.</p>
+      <div class="card-footer"><span class="chip chip-violet">ETF · Policy</span></div>
+    </div>
+    <div class="card">
+      <div class="card-accent acc-orange"></div>
+      <div class="card-pub"><span class="dot dot-dl"></span>DL News · 2025</div>
+      <h3>Nasdaq biotech bets $212M on Rain Protocol — Arbitrum-based prediction market token funded by listed company</h3>
+      <p>A listed Nasdaq company deploying $212M into a DeFi prediction market — Osato captured the moment institutional capital formally arrived in on-chain betting infrastructure. Prime CryptoRank fundraising content.</p>
+      <div class="card-footer"><span class="chip chip-orange">Listed Co. Investment · $212M</span><a href="https://www.dlnews.com/articles/markets/enlivex-bets-212m-on-rain-protocol-prediction-market-token/" target="_blank" class="card-link">↗ Read</a></div>
+    </div>
+    <div class="card">
+      <div class="card-accent acc-green"></div>
+      <div class="card-pub"><span class="dot dot-dl"></span>DL News · Nov 2025</div>
+      <h3>Investors poured $276M into Starknet — driven by a Bitcoin liquidity incentive programme</h3>
+      <p>Tracked on-chain capital flows, incentive structures, and sustainability questions around a Layer 2 liquidity spike — precisely the type of investment intelligence CryptoRank surfaces in its fundraising and fund portfolio dashboards.</p>
+      <div class="card-footer"><span class="chip chip-green">L2 Investment · $276M</span><a href="https://www.dlnews.com/articles/defi/bitcoin-on-starknet-why-investors-poured-276m-into-starknet/" target="_blank" class="card-link">↗ Read</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PILLAR 3: DeFi INVESTMENT & TOKENOMICS -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-icon icon-defi">⛓️</div>
+    <div>
+      <div class="section-title">DeFi Capital Flows & Tokenomics</div>
+      <div class="section-sub">Governance treasuries, DAO fund allocation, investor incentives, and DeFi yield structures</div>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-accent acc-violet"></div>
+      <div class="card-pub"><span class="dot dot-dl"></span>DL News · Mar 2025</div>
+      <h3>Jupiter investors chafe as DAO proposes distributing $140M to team members</h3>
+      <p>Covered the governance dispute over one of DeFi's largest treasury distributions — tracking investor sentiment, token holder voting mechanics, and the tokenomics of large protocol treasuries. A direct analogue to CryptoRank's fund portfolio coverage.</p>
+      <div class="card-footer"><span class="chip chip-violet">DAO Treasury · $140M</span><a href="https://www.dlnews.com/articles/defi/jupiter-investors-chafe-at-dao-plan-to-dish-out-140m-to-team-members/" target="_blank" class="card-link">↗ Read</a></div>
+    </div>
+    <div class="card">
+      <div class="card-accent acc-blue"></div>
+      <div class="card-pub"><span class="dot dot-dl"></span>DL News · Nov 2025</div>
+      <h3>Avalanche eyes blockchain upgrade as investors withdraw $1.4bn from the DeFi sector</h3>
+      <p>Macro capital outflow story tied to a Layer 1 protocol upgrade cycle — demonstrating Osato's capacity to stitch on-chain investor data into a coherent narrative that makes CryptoRank's fundraising metrics meaningful to readers.</p>
+      <div class="card-footer"><span class="chip chip-blue">DeFi Outflow · $1.4bn</span><a href="https://www.dlnews.com/articles/defi/avalanche-eyes-blockchain-upgrade-as-investors-withdraw-14b/" target="_blank" class="card-link">↗ Read</a></div>
+    </div>
+    <div class="card">
+      <div class="card-accent acc-green"></div>
+      <div class="card-pub"><span class="dot dot-tb"></span>The Block · Nov 2022</div>
+      <h3>Cardano developer Emurgo to issue fiat-pegged USDA stablecoin — first regulated Cardano stablecoin backed by the dollar</h3>
+      <p>Reported on Emurgo's strategic capital deployment into stablecoin infrastructure — parsing the commercial arm's funding strategy, regulatory compliance angle, and what it signals for institutional-grade DeFi investment theses.</p>
+      <div class="card-footer"><span class="chip chip-green">Protocol Financing</span><a href="https://www.theblock.co/post/188276/cardano-developer-emurgo-to-issue-fiat-pegged-stablecoin-called-usda" target="_blank" class="card-link">↗ Read</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERTISE BARS -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-icon icon-analysis">📊</div>
+    <div>
+      <div class="section-title">Coverage Depth by Investment Theme</div>
+      <div class="section-sub">Based on 3,000+ published articles across a 10-year career</div>
+    </div>
+  </div>
+  <div class="exp-wrap">
+    <div class="exp-row">
+      <div class="exp-meta"><span class="exp-label">VC Rounds & Startup Fundraising</span><span class="exp-pct">95%</span></div>
+      <div class="exp-bar"><div class="exp-fill fill-blue" style="width:95%"></div></div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-meta"><span class="exp-label">Institutional & ETF Investment Intelligence</span><span class="exp-pct">92%</span></div>
+      <div class="exp-bar"><div class="exp-fill fill-violet" style="width:92%"></div></div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-meta"><span class="exp-label">DeFi Capital Flows & DAO Treasuries</span><span class="exp-pct">96%</span></div>
+      <div class="exp-bar"><div class="exp-fill fill-blue" style="width:96%"></div></div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-meta"><span class="exp-label">Regulatory & Policy Impact on Investment</span><span class="exp-pct">90%</span></div>
+      <div class="exp-bar"><div class="exp-fill fill-green" style="width:90%"></div></div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-meta"><span class="exp-label">On-chain Data Interpretation & Market Analysis</span><span class="exp-pct">93%</span></div>
+      <div class="exp-bar"><div class="exp-fill fill-orange" style="width:93%"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHY CRYPTORANK -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-icon" style="background:rgba(251,146,60,0.12)">🎯</div>
+    <div>
+      <div class="section-title">Why Osato is the right Crypto Analyst for CryptoRank</div>
+      <div class="section-sub">CryptoRank tracks fundraising rounds, VC fund portfolios, and token launches — Osato has been reporting exactly this for a decade</div>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">📡</div>
+      <h4>Funding Round Expert</h4>
+      <p>From $4.7M seed rounds to $150M Series Bs, Osato has reported on dozens of funding events — understanding deal structures, lead vs follow investors, and valuation signals.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔭</div>
+      <h4>Institutional Flow Tracker</h4>
+      <p>Bitcoin ETF outflows, Grayscale filings, BlackRock moves — Osato consistently translates institutional capital decisions into clear, accurate reporting that CryptoRank's analyst users trust.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🧮</div>
+      <h4>On-chain Data Reader</h4>
+      <p>Pulls from DefiLlama, Dune, and live blockchain data to contextualize TVL shifts, investor withdrawals, and liquidity incentives — essential for CryptoRank's data-driven platform.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚖️</div>
+      <h4>Regulatory Sensitivity</h4>
+      <p>Tracks SEC actions, CFTC cases, and global crypto policy shifts that directly affect VC decision-making and token launch windows — a crucial overlay for fundraising analysis.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✍️</div>
+      <h4>Journalist + Marketer Hybrid</h4>
+      <p>Three years in Web3 marketing means Osato doesn't just report — he understands how to frame data for impact, turning CryptoRank's fundraising numbers into stories that drive engagement.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <h4>Global Coverage Range</h4>
+      <p>Reports on deals from South Korea, the US, Europe, and emerging markets — mirroring CryptoRank's global platform that tracks fundraising rounds across every major blockchain ecosystem.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-name">Osato Avan-Nomayo</div>
+  <div class="footer-role">DeFi Correspondent · DL News &nbsp;|&nbsp; formerly The Block · CoinTelegraph · BeInCrypto</div>
+  <a href="https://muckrack.com/osato-avan-nomayo/articles" target="_blank" class="cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Full Portfolio on Muckrack
+  </a>
+  <div class="contacts">
+    <a href="tel:+2348111571785" class="contact-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.55 3.18 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.7a16 16 0 0 0 6.4 6.4l1.06-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +234 811 157 1785
+    </a>
+    <a href="mailto:sato.nomayo@gmail.com" class="contact-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      sato.nomayo@gmail.com
+    </a>
+    <a href="http://www.linkedin.com/in/osato-avan-nomayo-a6308b171" target="_blank" class="contact-btn linkedin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <div class="pub-links">
+    <a href="https://www.dlnews.com/authors/Osato-Avan-Nomayo/" target="_blank">DL News ↗</a>
+    <a href="https://www.theblock.co/author/osato-avan-nomayo" target="_blank">The Block ↗</a>
+    <a href="https://cointelegraph.com/authors/osato-avan-nomayo" target="_blank">CoinTelegraph ↗</a>
+  </div>
+</div>
+</body>
+</html>
